@@ -13,10 +13,10 @@ ARG NODE_MAJOR=24
 # yarn classic (1.x). Projects on Yarn 2+ still work: yarn 1 hands the call
 # over to the version set in .yarnrc.yml (yarnPath).
 ARG YARN_VER=1.22.22
-# wkhtmltopdf is not in Ubuntu 26.04, and the project is archived. The jammy
-# package works on 26.04 and has "patched qt" (headers, footers, TOC).
-ARG WKHTMLTOX_URL=https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_amd64.deb
-ARG WKHTMLTOX_SHA256=4f723b2691ad8638a9df960e0421d346d7315083e3583a334f33362280ddba15
+# wkhtmltopdf is not in Debian 13, and the project is archived. The bookworm
+# package works on trixie and has "patched qt" (headers, footers, TOC).
+ARG WKHTMLTOX_URL=https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.bookworm_amd64.deb
+ARG WKHTMLTOX_SHA256=98ba0d157b50d36f23bd0dedf4c0aa28c7b0c50fcdcdc54aa5b6bbba81a3941d
 
 RUN set -eux; \
     export DEBIAN_FRONTEND=noninteractive; \
@@ -34,7 +34,7 @@ RUN set -eux; \
         nodejs /tmp/wkhtmltox.deb \
         # carried over from the old image - most likely for headless Chrome (puppeteer)
         libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libxkbcommon0 \
-        libxcomposite1 libxdamage1 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 \
+        libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 \
         libsoundio2; \
     npm install -g "yarn@${YARN_VER}"; \
     npm cache clean --force; \

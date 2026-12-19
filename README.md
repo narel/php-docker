@@ -28,11 +28,11 @@ SCP/SFTP, and files written by the application stay owned by them.
 
 Patch status for **CVE-2026-109618** and **CVE-2026-109619** (as of 21 October 2026),
 and for the **17 December 2026** PHP security release (15 CVEs, see
-[December 2026 security release](#december-2026-security-release)), as of 18 December 2026:
+[December 2026 security release](#december-2026-security-release)), as of 19 December 2026:
 
 | Tag | PHP | Base OS | Upstream PHP | OS security updates | CVE-2026-109618 / 109619 | December 2026 release | Status |
 |-----|-----|---------|--------------|---------------------|--------------------------|-----------------------|--------|
-| `8.5`, `8` | 8.5 | Ubuntu 26.04 LTS | supported | yes | ✅ patched | ⏳ **waiting for Ubuntu** | ✅ **Supported** |
+| `8.5`, `8` | 8.5 ([Sury](https://packages.sury.org/php/)) | Debian 13 (trixie) | supported | yes | ✅ patched | ✅ patched (`8.5.14-1`) | ✅ **Supported** |
 | `8.4` | 8.4 | Debian 13 (trixie) | supported | yes | ✅ patched | ✅ patched (`8.4.29-1~deb13u1`, DSA-6720-1) | ✅ **Supported** |
 | `8.2` | 8.2 | Debian 12 (bookworm) | security fixes only, until end of 2026 | yes (Debian LTS, until June 2028) | ✅ patched | ✅ patched (`8.2.37-1~deb12u1`, DLA-4993-1) | ✅ **Supported** |
 | `8.1` | 8.1 | Ubuntu 22.04 LTS | end of life | yes (until 2027) | ✅ patched | ⏳ **waiting for Ubuntu** | ✅ **Supported** (distribution backports) |
@@ -77,7 +77,7 @@ and for the **17 December 2026** PHP security release (15 CVEs, see
 
 | Tag | PHP | Base image | Apache | Dockerfile |
 |-----|-----|------------|--------|------------|
-| `narel/php:8.5`, `:8` | 8.5 | `ubuntu:26.04` | 2.4 | `Dockerfile` |
+| `narel/php:8.5`, `:8` | 8.5 (Sury) | `debian:trixie` | 2.4 | `Dockerfile` |
 | `narel/php:8.4` | 8.4 | `debian:trixie` | 2.4 | `Dockerfile` |
 | `narel/php:8.2` | 8.2 | `debian:bookworm` | 2.4 | `Dockerfile` |
 | `narel/php:8.1` | 8.1 | `ubuntu:22.04` | 2.4 | `Dockerfile` |
@@ -93,8 +93,9 @@ and for the **17 December 2026** PHP security release (15 CVEs, see
 
 PHP 5.6 and 7.0 – 8.5 share a single `Dockerfile` parameterized with `--build-arg`.
 The other PHP 5.x images have their own files, because their package names and
-Apache versions differ. PHP 7.4 and 5.6 come from the Sury repository, all other
-versions from the base distribution (see [PHP 7.4 and 5.6 from Sury](#php-74-and-56-from-sury)).
+Apache versions differ. PHP 8.5, 7.4 and 5.6 come from the Sury repository, all
+other versions from the base distribution (see [PHP 8.5 from Sury](#php-85-from-sury)
+and [PHP 7.4 and 5.6 from Sury](#php-74-and-56-from-sury)).
 
 ### Repository layout
 
@@ -387,6 +388,19 @@ check these first:
 
 ## Notes
 
+### PHP 8.5 from Sury
+
+Debian 13 ships PHP 8.4, so the `8.5` (`:8`) image takes PHP from
+[packages.sury.org](https://packages.sury.org/php/). Sury packages whole upstream
+releases (8.5.14), while Ubuntu 26.04 keeps 8.5.4 and backports only security
+fixes, usually a few days later.
+
+- A rebuild can bring a newer 8.5.x with ordinary bug fixes, not only security
+  fixes. Test the site before deploying.
+- In derived images, install PHP packages with the version in the name
+  (`php8.5-xdebug`), not `php-xdebug`, which points to the newest PHP at Sury.
+- Packages built for Ubuntu may not install on Debian.
+
 ### PHP 7.4 and 5.6 from Sury
 
 The `7.4`, `7.4-mongodb1.18` and `5.6` (`:5`) images are based on `debian:trixie`,
@@ -435,7 +449,7 @@ Sury's 7.4 and 5.6 packages carry 13 of the 15 fixes. The two missing ones are
 CVE-2026-150691 (JIT, which these versions do not have) and CVE-2026-150739
 (denial of service in `DateTimeZone::getTransitions()`).
 
-**Until an image has the fix** (8.5 and 8.1 until Ubuntu ships it; 7.2, 7.0 and
+**Until an image has the fix** (8.1 until Ubuntu ships it; 7.2, 7.0 and
 5.5 – 5.2 never):
 
 - Do not let PHP handle Apache error pages, above all 400 and 500. Use
@@ -484,9 +498,8 @@ are dropping it.
 
 | PHP | imap | source |
 |-----|------|--------|
-| 8.5 | yes | PECL `imap-1.0.3` on `libc-client2007e` from Ubuntu 26.04, with SSL and Kerberos |
 | 8.4 | yes | PECL `imap-1.0.3` on `libc-client2007e` from **Debian bookworm**, with SSL and Kerberos |
-| 7.4, 5.6 | yes | `php7.4-imap` / `php5.6-imap` package from Sury |
+| 8.5, 7.4, 5.6 | yes | `php8.5-imap` / `php7.4-imap` / `php5.6-imap` package from Sury |
 | 7.0 – 8.2 (except 7.4), legacy 5.x | yes | distribution package |
 
 Debian trixie no longer ships c-client or `php-imap`, so the 8.4 image takes the

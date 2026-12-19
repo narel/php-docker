@@ -2,6 +2,22 @@
 
 Notable changes to the images and the repository. Newest first.
 
+## 2026-12-19
+
+### Security
+
+- `8.5`, `8` (and `php8.5-node`): PHP `8.5.14-1+debsuryorg13.1+1`, with all 15
+  fixes from the PHP security release of 17 December 2026.
+
+### Changed
+
+- `8.5`, `8`: the base image is `debian:trixie` with PHP from Sury, instead of
+  `ubuntu:26.04`. PHP goes from 8.5.4 with backports to 8.5.14. The loaded
+  extensions and the PHP and Apache configuration are the same. GD gains AVIF.
+- `php8.5-node`: wkhtmltopdf comes from the bookworm package. The jammy one
+  depends on Ubuntu libraries.
+- `php8.5-node`: adds `libxfixes3`, which puppeteer's Chromium needs to start.
+
 ## 2026-12-18
 
 ### Security

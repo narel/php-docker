@@ -48,9 +48,10 @@ BUILDER="${BUILDER:-}"
 # https://github.com/cataphract/php-rar/issues/17
 #
 # PHP repo: empty = distribution, sury = packages.sury.org. 7.4 and 5.6 come
-# from Sury, the only free source of fixes for CVE-2026-109618/109619.
+# from Sury, the only free source of fixes for CVE-2026-109618/109619. 8.5 too:
+# Debian 13 has no 8.5, and Sury ships upstream releases within a day.
 VERSIONS="
-8.5|Dockerfile|ubuntu:26.04|pecl|mongodb-2.5.2||8
+8.5|Dockerfile|debian:trixie|apt|mongodb-2.5.2||8|sury
 8.4|Dockerfile|debian:trixie|pecl|mongodb-2.5.2||
 8.2|Dockerfile|debian:bookworm|apt|mongodb-2.5.2||
 8.1|Dockerfile|ubuntu:22.04|apt|mongodb-2.5.2||
