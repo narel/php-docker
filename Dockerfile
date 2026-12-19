@@ -13,7 +13,8 @@ FROM ${BASE_IMAGE}
 
 ARG PHP_VER=8.2
 # Where PHP comes from: empty = distribution, sury = packages.sury.org (Debian only).
-# 7.4 and 5.6 use Sury, the only free source of fixes for CVE-2026-109618/109619.
+# 7.4 and 5.6 use Sury, the only free source of fixes for CVE-2026-109618/109619;
+# 8.5 uses it because Debian 13 has no PHP 8.5.
 ARG PHP_REPO=
 # PECL extensions that MUST build, or the build fails (format: name-version).
 ARG PECL_REQUIRED="mongodb-2.5.2"

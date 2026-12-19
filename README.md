@@ -26,23 +26,25 @@ SCP/SFTP, and files written by the application stay owned by them.
 > keep running. Known vulnerabilities in them **will not be fixed**. Plan a
 > migration, and never expose them to the internet without extra isolation.
 
-Patch status for **CVE-2026-109618** and **CVE-2026-109619**, as of 21 October 2026:
+Patch status for **CVE-2026-109618** and **CVE-2026-109619** (as of 21 October 2026),
+and for the **17 December 2026** PHP security release (15 CVEs, see
+[December 2026 security release](#december-2026-security-release)), as of 19 December 2026:
 
-| Tag | PHP | Base OS | Upstream PHP | OS security updates | CVE-2026-109618 / 109619 | Status |
-|-----|-----|---------|--------------|---------------------|--------------------------|--------|
-| `8.5`, `8` | 8.5 | Ubuntu 26.04 LTS | supported | yes | ✅ patched | ✅ **Supported** |
-| `8.4` | 8.4 | Debian 13 (trixie) | supported | yes | ✅ patched | ✅ **Supported** |
-| `8.2` | 8.2 | Debian 12 (bookworm) | security fixes only, until end of 2026 | yes (Debian LTS, until June 2028) | ✅ patched | ✅ **Supported** |
-| `8.1` | 8.1 | Ubuntu 22.04 LTS | end of life | yes (until 2027) | ✅ patched | ✅ **Supported** (distribution backports) |
-| `7.4`, `7` | 7.4.33 ([Sury](https://packages.sury.org/php/)) | Debian 13 (trixie) | end of life | yes | ✅ patched (`7.4.33-31`) | ⚠️ **Legacy**, patched via Sury |
-| `7.4-mongodb1.18` | 7.4.33 (Sury) | Debian 13 (trixie) | end of life | yes | ✅ patched (`7.4.33-31`) | ⚠️ **Legacy**, patched via Sury |
-| `5.6`, `5` | 5.6.40 (Sury) | Debian 13 (trixie) | end of life | yes | ✅ patched (`5.6.40-104`) | ⚠️ **Legacy**, patched via Sury |
-| `7.2` | 7.2 | Ubuntu 18.04 | end of life | no (paid Ubuntu Pro only) | ❌ **not patched** | ⛔ **Deprecated, unsupported** |
-| `7.0` | 7.0 | Ubuntu 16.04 | end of life | no (paid Ubuntu Pro only) | ❌ **not patched** | ⛔ **Deprecated, unsupported** |
-| `5.5` | 5.5 | Ubuntu 14.04 | end of life | no | ❌ **not patched** | ⛔ **Deprecated, unsupported** |
-| `5.4` | 5.4 | Debian 7 (wheezy, archived) | end of life | no | ❌ **not patched** | ⛔ **Deprecated, unsupported** |
-| `5.3` | 5.3 | Debian 6 (squeeze, archived) | end of life | no | ❌ **not patched** | ⛔ **Deprecated, unsupported** |
-| `5.2` | 5.2 | Debian 5 (lenny, archived) | end of life | no | ❌ **not patched** | ⛔ **Deprecated, unsupported** |
+| Tag | PHP | Base OS | Upstream PHP | OS security updates | CVE-2026-109618 / 109619 | December 2026 release | Status |
+|-----|-----|---------|--------------|---------------------|--------------------------|-----------------------|--------|
+| `8.5`, `8` | 8.5 ([Sury](https://packages.sury.org/php/)) | Debian 13 (trixie) | supported | yes | ✅ patched | ✅ patched (`8.5.14-1`) | ✅ **Supported** |
+| `8.4` | 8.4 | Debian 13 (trixie) | supported | yes | ✅ patched | ✅ patched (`8.4.29-1~deb13u1`, DSA-6720-1) | ✅ **Supported** |
+| `8.2` | 8.2 | Debian 12 (bookworm) | security fixes only, until end of 2026 | yes (Debian LTS, until June 2028) | ✅ patched | ✅ patched (`8.2.37-1~deb12u1`, DLA-4993-1) | ✅ **Supported** |
+| `8.1` | 8.1 | Ubuntu 22.04 LTS | end of life | yes (until 2027) | ✅ patched | ⏳ **waiting for Ubuntu** | ✅ **Supported** (distribution backports) |
+| `7.4`, `7` | 7.4.33 ([Sury](https://packages.sury.org/php/)) | Debian 13 (trixie) | end of life | yes | ✅ patched (`7.4.33-31`) | ✅ patched (`7.4.33-43`), 13 of 15 | ⚠️ **Legacy**, patched via Sury |
+| `7.4-mongodb1.18` | 7.4.33 (Sury) | Debian 13 (trixie) | end of life | yes | ✅ patched (`7.4.33-31`) | ✅ patched (`7.4.33-43`), 13 of 15 | ⚠️ **Legacy**, patched via Sury |
+| `5.6`, `5` | 5.6.40 (Sury) | Debian 13 (trixie) | end of life | yes | ✅ patched (`5.6.40-104`) | ✅ patched (`5.6.40-114`), 13 of 15 | ⚠️ **Legacy**, patched via Sury |
+| `7.2` | 7.2 | Ubuntu 18.04 | end of life | no (paid Ubuntu Pro only) | ❌ **not patched** | ❌ **not patched** | ⛔ **Deprecated, unsupported** |
+| `7.0` | 7.0 | Ubuntu 16.04 | end of life | no (paid Ubuntu Pro only) | ❌ **not patched** | ❌ **not patched** | ⛔ **Deprecated, unsupported** |
+| `5.5` | 5.5 | Ubuntu 14.04 | end of life | no | ❌ **not patched** | ❌ **not patched** | ⛔ **Deprecated, unsupported** |
+| `5.4` | 5.4 | Debian 7 (wheezy, archived) | end of life | no | ❌ **not patched** | ❌ **not patched** | ⛔ **Deprecated, unsupported** |
+| `5.3` | 5.3 | Debian 6 (squeeze, archived) | end of life | no | ❌ **not patched** | ❌ **not patched** | ⛔ **Deprecated, unsupported** |
+| `5.2` | 5.2 | Debian 5 (lenny, archived) | end of life | no | ❌ **not patched** | ❌ **not patched** | ⛔ **Deprecated, unsupported** |
 
 **What the statuses mean**
 
@@ -75,7 +77,7 @@ Patch status for **CVE-2026-109618** and **CVE-2026-109619**, as of 21 October 2
 
 | Tag | PHP | Base image | Apache | Dockerfile |
 |-----|-----|------------|--------|------------|
-| `narel/php:8.5`, `:8` | 8.5 | `ubuntu:26.04` | 2.4 | `Dockerfile` |
+| `narel/php:8.5`, `:8` | 8.5 (Sury) | `debian:trixie` | 2.4 | `Dockerfile` |
 | `narel/php:8.4` | 8.4 | `debian:trixie` | 2.4 | `Dockerfile` |
 | `narel/php:8.2` | 8.2 | `debian:bookworm` | 2.4 | `Dockerfile` |
 | `narel/php:8.1` | 8.1 | `ubuntu:22.04` | 2.4 | `Dockerfile` |
@@ -91,8 +93,9 @@ Patch status for **CVE-2026-109618** and **CVE-2026-109619**, as of 21 October 2
 
 PHP 5.6 and 7.0 – 8.5 share a single `Dockerfile` parameterized with `--build-arg`.
 The other PHP 5.x images have their own files, because their package names and
-Apache versions differ. PHP 7.4 and 5.6 come from the Sury repository, all other
-versions from the base distribution (see [PHP 7.4 and 5.6 from Sury](#php-74-and-56-from-sury)).
+Apache versions differ. PHP 8.5, 7.4 and 5.6 come from the Sury repository, all
+other versions from the base distribution (see [PHP 8.5 from Sury](#php-85-from-sury)
+and [PHP 7.4 and 5.6 from Sury](#php-74-and-56-from-sury)).
 
 ### Repository layout
 
@@ -185,7 +188,7 @@ publicly trusted certificate.
 
 `.github/workflows/rebuild.yml` runs every day at 04:17 UTC (and on demand
 from the Actions tab). For every version it compares the digest of the base
-image (`ubuntu:26.04`, `debian:trixie`, …) with the digest recorded in the
+image (`debian:trixie`, `ubuntu:22.04`, …) with the digest recorded in the
 pushed image, in the `org.opencontainers.image.base.digest` label that
 `build.sh` sets. Only the versions whose base image changed are rebuilt and
 pushed. An image without the label is rebuilt once, which adds it.
@@ -399,6 +402,19 @@ check these first:
 
 ## Notes
 
+### PHP 8.5 from Sury
+
+Debian 13 ships PHP 8.4, so the `8.5` (`:8`) image takes PHP from
+[packages.sury.org](https://packages.sury.org/php/). Sury packages whole upstream
+releases (8.5.14), while Ubuntu 26.04 keeps 8.5.4 and backports only security
+fixes, usually a few days later.
+
+- A rebuild can bring a newer 8.5.x with ordinary bug fixes, not only security
+  fixes. Test the site before deploying.
+- In derived images, install PHP packages with the version in the name
+  (`php8.5-xdebug`), not `php-xdebug`, which points to the newest PHP at Sury.
+- Packages built for Ubuntu may not install on Debian.
+
 ### PHP 7.4 and 5.6 from Sury
 
 The `7.4`, `7.4-mongodb1.18` and `5.6` (`:5`) images are based on `debian:trixie`,
@@ -429,6 +445,32 @@ free fixes for CVE-2026-109618/109619 for these branches: `7.4.33-31` and
   `NO_CACHE=1 ./build.sh 7.4 7.4-mongodb1.18 5.6`.
 - `:5` is now the same image as `5.6`. It used to be a separate PHP 5.6 build on
   Debian 8 (jessie).
+
+### December 2026 security release
+
+PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 (17 December 2026) fix 15 CVEs.
+Five are rated critical. These matter most for these images:
+
+| CVE | What | Reach in these images |
+|-----|------|-----------------------|
+| CVE-2026-151113 | mod_php use-after-free during internal redirects | every image uses mod_php. Remote and unauthenticated when a PHP script handles `ErrorDocument 400`; other PHP-backed `ErrorDocument`s need a trigger in the application |
+| CVE-2026-150630 | mod_php memory corruption after a `virtual()` or SSI include is aborted | only applications that call `virtual()`; `mod_include` is not enabled in the images |
+| CVE-2026-151070 | mysqlnd escaping bypass with the `gb18030` charset (SQL injection) | only connections that use `gb18030` |
+| CVE-2026-128988 | shell escaping bypass with legacy multibyte locales (command injection) | only applications that `setlocale()` to GBK, Big5, Shift_JIS or similar and pass input to `escapeshellarg()`, `escapeshellcmd()` or the fifth argument of `mail()` |
+| CVE-2026-150691 | OPcache JIT memory corruption | only if the JIT is enabled, which is off by default; PHP 7.4 and older have no JIT |
+
+Sury's 7.4 and 5.6 packages carry 13 of the 15 fixes. The two missing ones are
+CVE-2026-150691 (JIT, which these versions do not have) and CVE-2026-150739
+(denial of service in `DateTimeZone::getTransitions()`).
+
+**Until an image has the fix** (8.1 until Ubuntu ships it; 7.2, 7.0 and
+5.5 – 5.2 never):
+
+- Do not let PHP handle Apache error pages, above all 400 and 500. Use
+  `ErrorDocument 400 default` and `ErrorDocument 500 default`, and check the
+  application's `.htaccess` (`AllowOverride All` lets it set `ErrorDocument`).
+- Do not include PHP scripts through `virtual()`.
+- Keep the JIT off and the MySQL connection charset at `utf8mb4`.
 
 ### mongodb
 
@@ -470,9 +512,8 @@ are dropping it.
 
 | PHP | imap | source |
 |-----|------|--------|
-| 8.5 | yes | PECL `imap-1.0.3` on `libc-client2007e` from Ubuntu 26.04, with SSL and Kerberos |
 | 8.4 | yes | PECL `imap-1.0.3` on `libc-client2007e` from **Debian bookworm**, with SSL and Kerberos |
-| 7.4, 5.6 | yes | `php7.4-imap` / `php5.6-imap` package from Sury |
+| 8.5, 7.4, 5.6 | yes | `php8.5-imap` / `php7.4-imap` / `php5.6-imap` package from Sury |
 | 7.0 – 8.2 (except 7.4), legacy 5.x | yes | distribution package |
 
 Debian trixie no longer ships c-client or `php-imap`, so the 8.4 image takes the
