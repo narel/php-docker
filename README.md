@@ -188,7 +188,7 @@ publicly trusted certificate.
 
 `.github/workflows/rebuild.yml` runs every day at 04:17 UTC (and on demand
 from the Actions tab). For every version it compares the digest of the base
-image (`ubuntu:26.04`, `debian:trixie`, …) with the digest recorded in the
+image (`debian:trixie`, `ubuntu:22.04`, …) with the digest recorded in the
 pushed image, in the `org.opencontainers.image.base.digest` label that
 `build.sh` sets. Only the versions whose base image changed are rebuilt and
 pushed. An image without the label is rebuilt once, which adds it.
